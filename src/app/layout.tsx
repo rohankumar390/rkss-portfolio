@@ -1,28 +1,23 @@
-// src/app/layout.tsx
 import "./globals.css";
 import { ReactNode } from "react";
 import type { Metadata } from "next";
+import { Anek_Latin } from "next/font/google";
+import Footer from "../components/Footer";
 import GoogleAnalytics from "../components/GoogleAnalytics";
 import Navbar from "../components/Navbar";
-import { Poppins, Inter } from "next/font/google";
 
-const poppins = Poppins({
+const anek = Anek_Latin({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-anek",
 });
 
 export const metadata: Metadata = {
   title: "RKSS Consultants",
   description: "Insight-Driven. Impact-Focused. Client-Centered.",
-  metadataBase: new URL("https://www.rkssconsultants.com"), // ✅ yeh add karo
+  metadataBase: new URL("https://www.rkssconsultants.com"),
   alternates: {
-    canonical: "/",
+    // Relative, so that each page is canonical to itself and not to the home page.
+    canonical: "./",
   },
   icons: {
     icon: [
@@ -37,13 +32,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${poppins.variable} ${inter.variable} font-sans bg-white text-gray-900`}
-      >
+    <html lang="en" className={anek.variable}>
+      <body className="font-sans">
         <GoogleAnalytics />
         <Navbar />
         <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

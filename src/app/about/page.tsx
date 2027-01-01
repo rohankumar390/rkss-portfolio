@@ -1,7 +1,7 @@
-// src/app/about/page.tsx
-import OurFirm from "./our-firm/page";
-import LeadershipTeam from "@/src/app/about/leadership-team/page";
-import WhyChooseUs from "./WhyChooseUs/page";
+import CTASection from "@/src/components/CTASection";
+import Firm from "@/src/components/about/Firm";
+import Team from "@/src/components/about/Team";
+import VisionMission from "@/src/components/about/VisionMission";
 
 export const metadata = {
   title: "About Us | RKSS Consultants",
@@ -11,10 +11,11 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div>
-      <OurFirm />
-      <LeadershipTeam />
-      <WhyChooseUs />
-    </div>
+    <>
+      <Team />
+      <Firm />
+      <VisionMission />
+      <CTASection />
+    </>
   );
 }

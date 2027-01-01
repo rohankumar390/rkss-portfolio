@@ -1,69 +1,46 @@
-import { CheckCircle2 } from "lucide-react";
-
-const highlights = [
+const reasons = [
   {
-    title: "30+ Years of Proven Expertise",
-    desc: "Decades of expertise in taxation, finance, audit, and corporate compliance across various key industries.",
+    title: "Transparent and ethical",
+    desc: "Clear communication, honest advisory and a zero-compromise approach to documentation.",
   },
   {
-    title: "Transparent, Ethical, and Reliable",
-    desc: "Clear communication, honest advisory, and a zero-compromise approach to compliance and documentation.",
+    title: "End to end",
+    desc: "From income tax and GST to ROC filings and payroll, one team manages it all.",
   },
   {
-    title: "End-to-End Solutions",
-    desc: "From Income Tax and GST to ROC filings and payroll, we manage every aspect of your financial governance.",
+    title: "Cloud accounting, human judgment",
+    desc: "Automation tools for accuracy, professionals for the decisions.",
   },
   {
-    title: "Tech-enabled, Cloud Accounting, Human-Centered",
-    desc: "We combine automation tools with professional judgment to deliver accuracy and transparency.",
+    title: "Client first",
+    desc: "Personal attention, proactive updates and on-time deliverables.",
   },
   {
-    title: "Client-First Philosophy",
-    desc: "Personalized attention, proactive updates, and on-time deliverables — every time.",
-  },
-  {
-    title: "Pan-India Presence",
-    desc: "Serving clients across major cities with both on-site and virtual support capabilities.",
+    title: "Across India",
+    desc: "On-site and virtual support for clients in major cities.",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-24 bg-[#0C3051] text-white font-[Inter]">
-      <div className="container mx-auto px-6 md:px-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Why Choose <span className="text-blue-400">RKSS Consultants</span>
-          </h2>
-          <p className="mt-4 text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed">
-            Decades of excellence, innovation, and integrity — that’s what defines RKSS Consultants.
-          </p>
-        </div>
-
-        {/* Highlights Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {highlights.map((item, index) => (
-            <div
-              key={index}
-              className="group bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/30 transition-all duration-300"
-            >
-              <div className="flex items-start gap-4">
-                <div className="p-2 rounded-full bg-blue-600/20 text-blue-400">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg md:text-xl font-semibold text-white group-hover:text-blue-300 transition-colors duration-300">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-300 text-sm leading-relaxed mt-2">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            </div>
+    <section className="bg-cobalt text-white">
+      <div className="wrap band grid gap-x-[clamp(40px,6vw,96px)] gap-y-12 lg:grid-cols-[1fr_1.2fr]">
+        <h2>
+          <span className="block text-[clamp(120px,17vw,248px)] font-bold leading-[0.8] tracking-[-0.05em] text-sun">
+            30+
+          </span>{" "}
+          <span className="mt-7 block text-[clamp(30px,3vw,42px)] font-bold leading-[1.08]">
+            years of expertise in tax, finance, audit and corporate compliance
+          </span>
+        </h2>
+        <ul className="divide-y divide-[#5c8cc0]">
+          {reasons.map((reason) => (
+            <li key={reason.title} className="py-[26px] first:pt-0 last:pb-0">
+              <h3 className="mb-1.5 text-[27px] font-semibold leading-tight">{reason.title}</h3>
+              <p className="text-[19px]">{reason.desc}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

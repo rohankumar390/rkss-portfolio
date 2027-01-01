@@ -1,34 +1,159 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-html {
-  font-family: 'Inter', sans-serif;
+@theme {
+  --color-navy: #06264d;
+  --color-cobalt: #004a98;
+  --color-sun: #ffdd5a;
+  --color-mist: #e6eff9;
+  --color-line: #b9c7d8;
+  --font-sans: var(--font-anek), "Segoe UI", sans-serif;
 }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-body {
-  font-family: 'Inter', sans-serif;
-}
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: 90px;
+  }
+  body {
+    background: #fff;
+    color: var(--color-navy);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
   }
 }
 
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+  .band {
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+  .title-1 {
+    font-size: clamp(44px, 6vw, 84px);
+    line-height: 0.96;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .title-2 {
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .lead {
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  .text-link {
+    color: var(--color-cobalt);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 28px;
+    font-size: 19px;
+    font-weight: 600;
+    border: 2px solid var(--color-navy);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn-solid {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .btn-solid:hover {
+    background: var(--color-cobalt);
+    border-color: var(--color-cobalt);
+  }
+  .btn-line:hover {
+    background: var(--color-navy);
+    color: #fff;
+  }
+
+  /* Long-form text: legal pages and articles */
+  .prose {
+    max-width: 44em;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .prose h2 {
+    margin: 52px 0 14px;
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .prose h3 {
+    margin: 28px 0 8px;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .prose p {
+    margin: 0 0 14px;
+  }
+  .prose ul {
+    margin: 0 0 18px;
+    padding-left: 1.2em;
+    list-style: square;
+  }
+  .prose li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+  .prose li::marker {
+    color: var(--color-cobalt);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .data-table thead th {
+    padding: 14px 16px 14px 0;
+    font-size: 17px;
+    font-weight: 600;
+    border-bottom: 3px solid var(--color-navy);
+  }
+  .data-table tbody :is(th, td) {
+    padding: 16px 16px 16px 0;
+    vertical-align: top;
+    line-height: 1.35;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .data-table tbody td {
+    overflow-wrap: anywhere;
+  }
+  .data-table tbody th {
+    font-size: clamp(19px, 2vw, 22px);
+    font-weight: 700;
+    color: var(--color-cobalt);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
