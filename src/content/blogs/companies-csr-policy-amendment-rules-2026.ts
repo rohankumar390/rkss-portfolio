@@ -1,18 +1,4 @@
-interface BlogSection {
-  heading: string;
-  content: string;
-  image?: string;
-}
-
-interface Blog {
-  slug: string;
-  title: string;
-  description: string;
-  publishedAt: string;
-  updatedAt?: string;
-  coverImage: string;
-  sections: BlogSection[];
-}
+import type { Blog } from "./types";
 
 export const blog: Blog = {
   slug: "companies-csr-policy-amendment-rules-2026",

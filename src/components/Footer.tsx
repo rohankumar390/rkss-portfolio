@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { servicePages } from "@/src/content/service-pages";
 import { ADDRESS, EMAIL, PHONE, PHONE_HREF } from "@/src/lib/site";
 
 const columns = [
@@ -9,6 +10,7 @@ const columns = [
     { label: "Articles", href: "/resources/blog" },
     { label: "Contact", href: "/contact" },
   ],
+  servicePages.map((page) => ({ label: page.name, href: `/services/${page.slug}` })),
   [
     { label: "Privacy policy", href: "/legal/privacy-policy" },
     { label: "Terms of use", href: "/legal/terms-of-use" },

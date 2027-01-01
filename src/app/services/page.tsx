@@ -1,5 +1,7 @@
+import Link from "next/link";
 import CTASection from "@/src/components/CTASection";
 import PageHeader from "@/src/components/PageHeader";
+import { servicePages } from "@/src/content/service-pages";
 import { serviceGroups } from "@/src/content/services";
 import { whatsappLink } from "@/src/lib/site";
 
@@ -60,6 +62,21 @@ export default function ServicesPage() {
           </section>
         );
       })}
+      <section className="wrap band">
+        <h2 className="title-2 mb-8">Guides and areas we serve</h2>
+        <ul className="grid border-t-[3px] border-navy md:grid-cols-2 md:gap-x-12">
+          {servicePages.map((page) => (
+            <li key={page.slug} className="border-b border-line">
+              <Link
+                href={`/services/${page.slug}`}
+                className="flex min-h-16 items-center text-[23px] font-semibold hover:text-cobalt hover:underline"
+              >
+                {page.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <CTASection />
     </>
   );

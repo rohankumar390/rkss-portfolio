@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { blogs } from "@/src/content/blogs";
+import { servicePages } from "@/src/content/service-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.rkssconsultants.com";
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources/blog",
     "/resources/tax-calendar",
     "/services",
+    ...servicePages.map((page) => `/services/${page.slug}`),
   ];
 
   const pages: MetadataRoute.Sitemap = routes.map((route) => ({

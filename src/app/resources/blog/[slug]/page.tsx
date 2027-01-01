@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogWhatsAppPopup from "@/src/components/BlogWhatsAppPopup";
 import CTASection from "@/src/components/CTASection";
@@ -37,7 +38,7 @@ function Paragraph({ text }: { text: string }) {
 export default async function BlogPost({ params }: Props) {
   const blog = findBlog((await params).slug);
   if (!blog) return notFound();
-  const { article, category, coverSize } = blog;
+  const { article, category, coverSize, related } = blog;
   // Wide covers run above the text, tall ones sit beside it.
   const wide = !coverSize || coverSize[0] > coverSize[1];
   const articleData = {
@@ -45,7 +46,7 @@ export default async function BlogPost({ params }: Props) {
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    image: `https://www.rkssconsultants.com${article.coverImage}`,
+    image: `https://www.rkssconsultants.com${article.coverImage ?? "/logo.png"}`,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt ?? article.publishedAt,
     author: { "@type": "Organization", name: "RKSS Consultants", url: "https://www.rkssconsultants.com" },
@@ -99,8 +100,17 @@ export default async function BlogPost({ params }: Props) {
                 )}
               </section>
             ))}
+            {related && (
+              <p className="!mt-10 border-t-[3px] border-navy pt-5">
+                Need this done for you? See{" "}
+                <Link href={related.href} className="text-link">
+                  {related.label}
+                </Link>
+                .
+              </p>
+            )}
           </div>
-          {coverSize && (
+          {coverSize && article.coverImage && (
             <Image
               src={article.coverImage}
               alt={article.title}

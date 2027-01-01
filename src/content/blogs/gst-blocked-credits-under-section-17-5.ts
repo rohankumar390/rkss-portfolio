@@ -1,4 +1,6 @@
-export const blog = {
+import type { Blog } from "./types";
+
+export const blog: Blog = {
   slug: "gst-blocked-credits-under-section-17-5",
 
   title:
@@ -9,8 +11,6 @@ export const blog = {
 
   publishedAt: "2026-06-06",
   updatedAt: "2027-01-01",
-
-  coverImage: "/blogs/gst-blocked-credits.png",
 
   sections: [
     {

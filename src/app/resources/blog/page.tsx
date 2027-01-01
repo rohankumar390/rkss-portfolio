@@ -1,54 +1,32 @@
-import Image from "next/image";
-import Link from "next/link";
 import CTASection from "@/src/components/CTASection";
 import PageHeader from "@/src/components/PageHeader";
-import { blogs, formatDate } from "@/src/content/blogs";
+import { blogs, formatDate, readingMinutes } from "@/src/content/blogs";
+import ArticleList from "./ArticleList";
 
 export const metadata = {
-  title: "Blog | RKSS Consultants",
+  title: "GST, Income Tax and Company Law Articles | RKSS Consultants",
   description:
-    "Latest updates on taxation, compliance, corporate law, GST, income tax, and regulatory changes.",
+    "Plain explanations of changes in GST, income tax and company law, with due dates and what to do next.",
 };
 
 export default function BlogPage() {
   return (
     <>
       <PageHeader title="Rule changes, explained">
-        <p>
-          The latest developments in taxation, corporate compliance, GST, income tax and
-          regulation.
-        </p>
+        <p>What changed in GST, income tax and company law, and what you need to do about it.</p>
       </PageHeader>
-      <div className="wrap band flex flex-col gap-16">
-        {blogs.map(({ article, category, cardImage }, i) => (
-          <article key={article.slug}>
-            <Link
-              href={`/resources/blog/${article.slug}`}
-              className="group grid items-center gap-x-14 gap-y-6 lg:grid-cols-[1.2fr_1fr]"
-            >
-              <Image
-                src={cardImage}
-                alt=""
-                width={1672}
-                height={941}
-                sizes="(min-width: 1024px) 620px, 100vw"
-                priority={i === 0}
-                className="aspect-video w-full object-cover"
-              />
-              <div className="flex flex-col gap-4">
-                <p className="text-[17px] font-medium">
-                  {category}, {formatDate(article.publishedAt)}
-                </p>
-                <h2 className="text-[clamp(28px,2.8vw,40px)] font-bold leading-[1.08]">
-                  {article.title}
-                </h2>
-                <p className="text-[19px]">{article.description}</p>
-                <span className="text-link group-hover:decoration-2">Read the article</span>
-              </div>
-            </Link>
-          </article>
-        ))}
-      </div>
+      <ArticleList
+        articles={blogs.map(({ article, category }) => ({
+          slug: article.slug,
+          title: article.title,
+          description: article.description,
+          category,
+          date: article.updatedAt
+            ? `Updated ${formatDate(article.updatedAt)}`
+            : formatDate(article.publishedAt),
+          minutes: readingMinutes(article),
+        }))}
+      />
       <CTASection />
     </>
   );
