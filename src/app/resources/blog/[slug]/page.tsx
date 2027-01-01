@@ -38,17 +38,32 @@ export default async function BlogPost({ params }: Props) {
   const blog = findBlog((await params).slug);
   if (!blog) return notFound();
   const { article, category, coverSize } = blog;
-  const [coverWidth, coverHeight] = coverSize;
   // Wide covers run above the text, tall ones sit beside it.
-  const wide = coverWidth > coverHeight;
+  const wide = !coverSize || coverSize[0] > coverSize[1];
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    image: `https://www.rkssconsultants.com${article.coverImage}`,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    author: { "@type": "Organization", name: "RKSS Consultants", url: "https://www.rkssconsultants.com" },
+    publisher: { "@type": "Organization", name: "RKSS Consultants" },
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }}
+      />
       <article>
         <header className="bg-sun">
           <div className="wrap band">
             <p className="mb-5 font-medium">
               {category}, {formatDate(article.publishedAt)}
+              {article.updatedAt && ` (updated ${formatDate(article.updatedAt)})`}
             </p>
             <h1 className="max-w-[20em] text-[clamp(36px,4.8vw,66px)] font-bold leading-none tracking-[-0.015em] text-balance">
               {article.title}
@@ -85,15 +100,17 @@ export default async function BlogPost({ params }: Props) {
               </section>
             ))}
           </div>
-          <Image
-            src={article.coverImage}
-            alt={article.title}
-            width={coverWidth}
-            height={coverHeight}
-            sizes={`(min-width: 1024px) ${wide ? 1152 : 400}px, 100vw`}
-            priority
-            className={`h-auto w-full ${wide ? "order-first" : "max-lg:order-first"}`}
-          />
+          {coverSize && (
+            <Image
+              src={article.coverImage}
+              alt={article.title}
+              width={coverSize[0]}
+              height={coverSize[1]}
+              sizes={`(min-width: 1024px) ${wide ? 1152 : 400}px, 100vw`}
+              priority
+              className={`h-auto w-full ${wide ? "order-first" : "max-lg:order-first"}`}
+            />
+          )}
         </div>
       </article>
       <CTASection />

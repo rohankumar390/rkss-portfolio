@@ -5,9 +5,10 @@ export const blog = {
     "GST Blocked Credits Under Section 17(5) — What You Cannot Claim as ITC",
 
   description:
-    "Not all GST paid can be claimed as Input Tax Credit. Section 17(5) of the CGST Act blocks ITC on specific goods and services. Know what you cannot claim and stay compliant.",
+    "Which GST you cannot claim as Input Tax Credit under Section 17(5), the exceptions, and what the CGST (Amendment) Act, 2026 changes from 1 April 2027.",
 
   publishedAt: "2026-06-06",
+  updatedAt: "2027-01-01",
 
   coverImage: "/blogs/gst-blocked-credits.png",
 
@@ -15,67 +16,89 @@ export const blog = {
     {
       heading: "What Are Blocked Credits?",
       content: `
-Input Tax Credit (ITC) is one of the key benefits under GST — it allows businesses to offset GST paid on purchases against GST collected on sales.
+Input Tax Credit (ITC) lets a business set off the GST paid on purchases against the GST collected on sales.
 
-However, Section 17(5) of the CGST Act, 2017 specifically blocks ITC on certain categories of goods and services, even if GST has been duly paid on them.
+Section 17(5) of the CGST Act, 2017 blocks ITC on certain goods and services, even where GST has been paid on them and they are used for business.
 
-These are commonly referred to as "Blocked Credits" — and claiming them incorrectly can lead to demand notices, interest, and penalties.
+These are commonly called "blocked credits". Claiming them can lead to demand notices, interest and penalties.
       `,
     },
     {
-      heading: "13 Categories Where ITC Is Not Allowed",
+      heading: "What Changes From 1 April 2027",
       content: `
-1. Food & Beverages — Outdoor catering, restaurant expenses, and food/drinks for employees.
+The CGST (Amendment) Act, 2026 received the President's assent on 31 December 2026. Its changes to Section 17(5) take effect from 1 April 2027. Until then, the current list below continues to apply.
 
-2. Motor Vehicles — Vehicles with a seating capacity of less than 13 persons (including the driver), unless used for specific purposes like resale, transportation of goods, or passenger transport services.
+1. Outdoor catering — Removed from the blocked list.
 
-3. Travel Benefits to Employees — Leave Travel Concession (LTC) and vacation travel provided to employees.
+2. Life and health insurance — Removed from the blocked list.
 
-4. Club & Recreation — Health club memberships, fitness centre fees, and recreational facility expenses.
+3. Free samples — The specific block on free samples is removed.
 
-5. Personal Consumption — Goods or services used for personal consumption rather than business purposes.
+4. Expired goods — Credit is allowed on goods destroyed or written off because their shelf life has expired, where the law requires them to be destroyed.
 
-6. Gifts & Free Samples — Goods given free of cost, including gifts and free samples distributed to clients or employees.
-
-7. Construction of Immovable Property — Works contract services and goods used for construction of immovable property, except plant and machinery.
-
-8. Composition Scheme Supplies — Purchases made from composition dealers are not eligible for ITC.
-
-9. Goods Lost, Stolen, Destroyed or Written Off — Including free gifts and samples covered under this category.
-
-10. Tax Paid on Any Notice or Order — GST paid due to fraud, suppression, penalty, confiscation, or any other enforcement order.
-
-11. Vessels & Aircraft — Goods or services related to vessels and aircraft, subject to certain exceptions.
-
-12. Insurance & Repairs of Ineligible Motor Vehicles — Insurance, repair, and maintenance of motor cars and vehicles that are themselves ineligible for ITC.
-
-13. Any Other Goods or Services as Notified — Any additional categories notified by the government from time to time.
+Motor vehicles and club or fitness centre memberships stay on the blocked list, subject to exceptions.
       `,
     },
     {
-      heading: "Why This Matters for Your Business",
+      heading: "Where ITC Is Blocked Until 31 March 2027",
       content: `
-Blocked ITC cannot be claimed or adjusted against your GST liability — treating it as eligible ITC is a compliance violation.
+1. Motor vehicles — Vehicles for carrying people with an approved seating capacity of not more than 13 persons, including the driver. Credit is allowed where they are used for resale, passenger transport or driver training.
 
-Wrong claims may lead to demand notices, interest at 18% per annum, and penalties up to 100% of the tax amount in cases of fraud.
+2. Vessels and aircraft — Blocked, except for uses such as resale, transport of passengers or goods, and training.
 
-Maintaining proper documentation is essential — even for expenses that appear business-related, you must verify whether they fall under Section 17(5).
+3. Insurance and repairs — General insurance, servicing, repair and maintenance of vehicles, vessels and aircraft on which credit is itself blocked.
 
-Regular review of purchase invoices before filing GSTR-3B is strongly recommended to avoid inadvertent claims.
+4. Food, catering and personal care — Food and beverages, outdoor catering, beauty treatment, health services, and cosmetic and plastic surgery.
+
+5. Life and health insurance — Also blocked until the change on 1 April 2027.
+
+6. Memberships — Clubs, health centres and fitness centres.
+
+7. Employee travel — Travel benefits for employees on vacation, such as leave or home travel concession.
+
+8. Construction of immovable property — Works contract services, and goods or services used for construction on your own account, other than plant and machinery.
+
+9. Composition scheme purchases — Supplies on which the supplier has paid tax under the composition scheme.
+
+10. Non-resident taxable persons — Goods or services they receive, except goods they import.
+
+11. CSR spending — Goods or services used to meet corporate social responsibility obligations, from 1 October 2023.
+
+12. Personal consumption — Goods or services used for personal purposes.
+
+13. Lost, destroyed or gifted goods — Goods lost, stolen, destroyed, written off, or given away as gifts or free samples.
+
+14. Tax paid in fraud cases — Tax paid under Section 74 for periods up to FY 2023–24.
       `,
     },
     {
-      heading: "Best Practices to Stay Compliant",
+      heading: "Exceptions Worth Checking",
       content: `
-Review all purchase invoices before claiming ITC in your GST returns.
+Credit on food, insurance, memberships and employee travel is available where an employer is required by law to provide them to employees.
 
-Clearly separate personal and business expenses in your books of accounts.
+Credit on items such as catering or beauty treatment is also available where you use them to make an outward supply of the same category.
 
-Maintain proper records and invoices for all ITC claimed, including the nature and purpose of each expense.
+Credit on plant and machinery remains available, including its foundation and structural supports. Land, buildings and other civil structures are not included.
+      `,
+    },
+    {
+      heading: "Buildings and the Safari Retreats Ruling",
+      content: `
+In October 2024 the Supreme Court held in the Safari Retreats case that a building could count as "plant" in some cases, which opened the door to ITC on its construction.
 
-Stay updated with the latest GST notifications, circulars, and amendments as the list of blocked credits can be modified.
+The Finance Act, 2025 then changed the words "plant or machinery" to "plant and machinery" with retrospective effect from 1 July 2017, removing the wording that the ruling relied on. Take advice before claiming credit on construction costs.
+      `,
+    },
+    {
+      heading: "What to Do Now",
+      content: `
+Review purchase invoices for blocked items before filing each GSTR-3B.
 
-Consult a GST advisor before claiming ITC on borderline expenses — especially motor vehicles, construction-related costs, and employee welfare expenses.
+If blocked credit has already been claimed, have it reviewed and reversed with any interest due, rather than waiting for a notice.
+
+Record why each borderline expense qualifies, especially vehicles, construction and employee welfare.
+
+Before 1 April 2027, update your accounting software and expense codes for catering, insurance, free samples and expired stock.
       `,
     },
   ],

@@ -6,17 +6,22 @@ export interface Blog {
   title: string;
   description: string;
   publishedAt: string;
+  updatedAt?: string;
   coverImage: string;
   sections: { heading: string; content: string; image?: string }[];
 }
 
-/** Every article, newest first. Add new articles here. */
-export const blogs: { article: Blog; category: string; cardImage: string; coverSize: [number, number] }[] = [
+/**
+ * Every article, newest first. Add new articles here: the sitemap follows.
+ * coverSize is the cover image's size, or null to leave it off the article.
+ */
+export const blogs: { article: Blog; category: string; cardImage: string; coverSize: [number, number] | null }[] = [
   {
     article: gstBlog,
     category: "GST compliance",
     cardImage: "/blogs/gst-blocked-credits.png",
-    coverSize: [1645, 956],
+    // The infographic shows the old list, so the article runs without it.
+    coverSize: null,
   },
   {
     article: csrBlog,
