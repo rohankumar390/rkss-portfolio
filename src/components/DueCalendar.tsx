@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CalendarMonth, monthLabel } from "@/src/content/tax-calendar";
+import { whatsappLink } from "@/src/lib/site";
 import Tile from "./Tile";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -91,6 +92,16 @@ export default function DueCalendar({ month, today }: Props) {
           </strong>
           <span className="flex-[1_1_220px] text-[19px] leading-snug">{namesOn(selected)}</span>
         </p>
+        <a
+          href={whatsappLink(
+            `Hi RKSS Consultants. I need help with a filing due on ${selected} ${label}: ${namesOn(selected)}.`,
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link !text-navy"
+        >
+          Get help with this
+        </a>
         <Link href="/resources/tax-calendar" className="text-link !text-navy">
           Full tax calendar
         </Link>

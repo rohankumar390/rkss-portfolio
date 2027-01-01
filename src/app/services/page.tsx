@@ -1,6 +1,7 @@
 import CTASection from "@/src/components/CTASection";
 import PageHeader from "@/src/components/PageHeader";
 import { serviceGroups } from "@/src/content/services";
+import { whatsappLink } from "@/src/lib/site";
 
 export const metadata = {
   title: "Services | RKSS Consultants",
@@ -43,6 +44,15 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
+                    <a
+                      href={whatsappLink(`Hi RKSS Consultants. I have a question about this service: ${service.name}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ask about ${service.name} on WhatsApp`}
+                      className="mt-2 inline-flex min-h-11 items-center text-[19px] font-semibold underline underline-offset-4"
+                    >
+                      Ask about this on WhatsApp
+                    </a>
                   </div>
                 ))}
               </div>

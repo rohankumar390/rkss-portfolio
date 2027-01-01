@@ -8,7 +8,7 @@ import {
   monthLabel,
 } from "@/src/content/tax-calendar";
 
-const filters: (Category | "all")[] = ["all", "gst", "tds", "income", "labour"];
+const filters: (Category | "all")[] = ["all", "gst", "tds", "income", "labour", "company"];
 
 export default function TaxCalendar({ initialMonth }: { initialMonth: string }) {
   const [monthId, setMonthId] = useState(initialMonth);

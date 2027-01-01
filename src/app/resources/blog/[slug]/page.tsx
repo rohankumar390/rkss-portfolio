@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import BlogWhatsAppPopup from "@/src/components/BlogWhatsAppPopup";
 import CTASection from "@/src/components/CTASection";
 import { blogs, formatDate } from "@/src/content/blogs";
 
@@ -96,6 +97,7 @@ export default async function BlogPost({ params }: Props) {
         </div>
       </article>
       <CTASection />
+      <BlogWhatsAppPopup title={article.title} />
     </>
   );
 }

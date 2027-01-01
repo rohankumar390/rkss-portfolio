@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PHONE, PHONE_HREF } from "@/src/lib/site";
+import { PHONE, PHONE_HREF, whatsappLink } from "@/src/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function CTASection() {
   return (
@@ -17,9 +18,20 @@ export default function CTASection() {
             , or send us a message on WhatsApp.
           </p>
         </div>
-        <Link href="/contact" className="btn btn-solid">
-          Schedule a call
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/contact" className="btn btn-solid">
+            Schedule a call
+          </Link>
+          <a
+            href={whatsappLink("Hi RKSS Consultants. I need help with something that’s due.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-line gap-2.5"
+          >
+            <WhatsAppIcon className="h-6 w-6" />
+            WhatsApp us
+          </a>
+        </div>
       </div>
     </section>
   );

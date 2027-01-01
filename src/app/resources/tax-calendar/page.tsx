@@ -16,7 +16,7 @@ export default function TaxCalendarPage() {
   return (
     <>
       <PageHeader title="Tax calendar">
-        <p>Key due dates for GST, TDS/TCS, income tax and labour law, month by month.</p>
+        <p>Key due dates for GST, TDS/TCS, income tax, labour law and company law, month by month.</p>
       </PageHeader>
       <TaxCalendar initialMonth={getCalendarStart().month.id} />
       <section className="bg-mist">

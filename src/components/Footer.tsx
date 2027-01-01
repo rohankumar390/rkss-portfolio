@@ -19,7 +19,7 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="bg-navy text-white">
-      <div className="wrap flex flex-wrap justify-between gap-x-16 gap-y-8 pb-8 pt-14">
+      <div className="wrap flex flex-wrap justify-between gap-x-16 gap-y-8 pb-40 pt-14 md:pb-24">
         <address className="min-w-0 flex-[1_1_320px] not-italic">
           <p className="mb-3 text-[26px] font-bold">RKSS Consultants</p>
           <p>{ADDRESS.join(" ")}</p>
