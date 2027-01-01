@@ -16,6 +16,7 @@ const colors: Record<string, string> = {
   GST: "bg-mist",
   "Income tax": "bg-sun",
   "Company law": "bg-cobalt text-white",
+  Payroll: "bg-navy text-white",
 };
 
 export default function ArticleList({ articles }: { articles: ArticleCard[] }) {

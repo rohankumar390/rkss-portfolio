@@ -82,7 +82,214 @@ export const servicePages: ServicePage[] = [
       { q: "Can I register from a rented or shared office?", a: "Yes, with a rent agreement or consent letter and proof of the owner’s title. The address should be one where the officer can verify your business." },
       { q: "Do I need to add a bank account?", a: "Yes. Add it within 30 days of registration or before your first GSTR-1, whichever is earlier." },
     ],
-    related: ["tax-consultant-delhi", "company-registration", "roc-annual-filing"],
+    related: ["gst-return-filing", "gst-notice-reply", "company-registration", "tax-consultant-delhi"],
+  },
+  {
+    slug: "gst-notice-reply",
+    name: "GST notice reply",
+    title: "Help with GST notices",
+    metaTitle: "GST Notice Reply: Forms, Time Limits and Help | RKSS Consultants",
+    description:
+      "What common GST notices mean, how many days you have to reply and what to send. Help with replies, hearings and appeals from RKSS Consultants, New Delhi.",
+    lead: "Send us a photo of the notice. We tell you what it means, the last date to reply, and what we need to prepare the answer.",
+    need: "a GST notice",
+    area: "Delhi, Noida and Gurugram",
+    sections: [
+      {
+        heading: "What your notice means",
+        text: ["The form number is at the top of the notice. If the notice gives its own date, follow that date."],
+        table: {
+          head: ["Form", "Why it is sent", "Time to act"],
+          rows: [
+            ["GSTR-3A", "A return has not been filed", "15 days to file it"],
+            ["DRC-01B", "GSTR-1 shows more tax than GSTR-3B", "7 days"],
+            ["DRC-01C", "Credit claimed is more than GSTR-2B shows", "7 days"],
+            ["ASMT-10", "The officer found differences in your returns", "Date in the notice, usually up to 30 days"],
+            ["REG-17", "Your registration may be cancelled", "7 working days"],
+            ["DRC-01", "Show cause notice demanding tax", "Date in the notice"],
+            ["DRC-07", "A demand order has been passed", "3 months to appeal"],
+          ],
+        },
+      },
+      {
+        heading: "What to do first",
+        steps: [
+          { name: "Note the date", detail: "Write down the date of the notice and the last date to reply. For some notices it is only seven days." },
+          { name: "Check it is genuine", detail: "Log in to the GST portal and look for the same notice there. Do not pay through a link sent by message." },
+          { name: "Do not ignore it", detail: "If you miss a DRC-01B or DRC-01C reply, your next GSTR-1 can be blocked. Other notices can end in a demand or cancellation without your side being heard." },
+          { name: "Do not pay in a hurry", detail: "Many differences come from timing or a supplier’s mistake. Check the figures before you accept the amount." },
+        ],
+      },
+      {
+        heading: "What to send us",
+        list: [
+          "The notice and any annexure, as a PDF or clear photos",
+          "GSTR-1, GSTR-3B and GSTR-2B for the months mentioned",
+          "Purchase and sales registers for the same months",
+          "Any earlier replies or orders on the same issue",
+        ],
+      },
+      {
+        heading: "How we handle it",
+        steps: [
+          { name: "Read", detail: "We explain the notice in plain language and confirm the last date." },
+          { name: "Match", detail: "We compare your returns, books and GSTR-2B to find the reason for the difference." },
+          { name: "Reply", detail: "We draft the reply with documents, show it to you, and file it on the portal." },
+          { name: "Follow up", detail: "We attend the hearing where one is given, and advise on an appeal if the order goes against you." },
+        ],
+      },
+      {
+        heading: "What changes from 1 April 2027",
+        text: [
+          "Under the CGST (Amendment) Act, 2026, a demand notice cannot be issued where the tax involved is less than ₹10,000. Pending notices below that amount are to be decided in the same way.",
+          "Until then, keep replying to every notice on time, whatever the amount.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "The last date has passed. Can anything be done?", a: "Often, yes. If no order has been passed, we can still file a reply and ask for it to be considered. If there is an order, we check whether an appeal is open." },
+      { q: "How long do I have to appeal?", a: "Three months from the date the order is communicated to you. The appeal authority can allow one more month for a good reason. You normally have to deposit 10% of the disputed tax." },
+      { q: "Will I have to visit the GST office?", a: "Most replies are filed online. If there is a hearing, we can represent you with your authorisation." },
+      { q: "Can you guarantee that the demand will be dropped?", a: "No one can. We tell you honestly how strong your case is before you decide what to do." },
+    ],
+    related: ["gst-return-filing", "gst-registration", "tax-consultant-delhi"],
+  },
+  {
+    slug: "gst-return-filing",
+    name: "GST return filing",
+    title: "GST return filing",
+    metaTitle: "GST Return Filing: GSTR-1, GSTR-3B and Late Fees | RKSS Consultants",
+    description:
+      "Due dates for GSTR-1, GSTR-3B and CMP-08, late fees and interest, and help with monthly, quarterly and pending GST returns in Delhi NCR.",
+    lead: "We file your monthly or quarterly GST returns, match your input tax credit, and clear returns that are pending.",
+    need: "GST return filing",
+    area: "Delhi, Noida and Gurugram",
+    sections: [
+      {
+        heading: "Which returns you file",
+        table: {
+          head: ["Return", "Who files it", "Due"],
+          rows: [
+            ["GSTR-1", "Monthly filers, for sales", "11th of the next month"],
+            ["GSTR-3B", "Monthly filers, for tax payment", "20th of the next month"],
+            ["GSTR-1 (quarterly)", "QRMP scheme", "13th after the quarter"],
+            ["GSTR-3B (quarterly)", "QRMP scheme", "24th after the quarter in Delhi"],
+            ["PMT-06", "QRMP scheme, first two months of a quarter", "25th of the next month"],
+            ["CMP-08", "Composition scheme", "18th after the quarter"],
+            ["GSTR-9", "Yearly return, where it applies", "31 December"],
+          ],
+        },
+        text: ["The QRMP scheme lets a business with turnover of up to ₹5 crore file quarterly and pay monthly."],
+      },
+      {
+        heading: "What a late return costs",
+        table: {
+          head: ["Turnover last year", "Late fee a day", "Maximum for each return"],
+          rows: [
+            ["Nil return", "₹20", "₹500"],
+            ["Up to ₹1.5 crore", "₹50", "₹2,000"],
+            ["₹1.5 crore to ₹5 crore", "₹50", "₹5,000"],
+            ["Above ₹5 crore", "₹50", "₹10,000"],
+          ],
+        },
+        text: [
+          "Interest at 18% a year is charged on tax paid late. You also cannot file the next return until the earlier one is filed.",
+          "From 1 April 2027, a business with turnover of up to ₹5 crore will not pay a late fee if it files GSTR-3B by the last day of the month in which it is due.",
+        ],
+      },
+      {
+        heading: "How we work each month",
+        steps: [
+          { name: "Collect", detail: "You send sales and purchase bills, or give us access to your accounting software." },
+          { name: "Match", detail: "We compare your purchases with GSTR-2B and list suppliers who have not filed." },
+          { name: "Confirm", detail: "We send you the tax payable and credit claimed for approval before filing." },
+          { name: "File", detail: "We file the returns and send you the receipts." },
+        ],
+      },
+      {
+        heading: "If returns are pending",
+        text: [
+          "File them soon. At present a return cannot be filed once three years have passed from its due date.",
+          "From 1 April 2027 the time is shorter: 30 November after the end of the financial year, or the date the annual return is filed, whichever is earlier.",
+          "We list every pending month, work out the late fee and interest, and file them in order.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "I had no sales this month. Do I still need to file?", a: "Yes. A nil return is needed for every period while your registration is active. It takes very little time." },
+      { q: "My supplier has not filed. Can I claim the credit?", a: "Generally not until the invoice appears in your GSTR-2B. We give you a list each month so you can follow up with the supplier." },
+      { q: "Can I change a GSTR-3B after filing?", a: "No, it cannot be revised. Most mistakes are corrected in a later return, within the time allowed." },
+      { q: "Should I file monthly or quarterly?", a: "Quarterly filing means fewer returns. Monthly filing may suit you better if your customers want their credit every month. We can help you choose." },
+    ],
+    related: ["gst-notice-reply", "gst-registration", "tds-return-filing"],
+  },
+  {
+    slug: "tds-return-filing",
+    name: "TDS return filing",
+    title: "TDS return filing",
+    metaTitle: "TDS Return Filing: Forms 138, 140 and 144 | RKSS Consultants",
+    description:
+      "TDS payment and return due dates, the new form numbers, late fees and interest, and help with TDS returns and corrections from RKSS Consultants.",
+    lead: "We work out the TDS, file the quarterly returns in the new forms, and issue certificates to your staff and vendors.",
+    need: "TDS return filing",
+    area: "Delhi, Noida and Gurugram",
+    sections: [
+      {
+        heading: "Returns and due dates",
+        text: ["Form numbers changed from 1 April 2026 under the Income-tax Act, 2025."],
+        table: {
+          head: ["Form", "For", "Old form"],
+          rows: [
+            ["Form 138", "Salary", "24Q"],
+            ["Form 140", "Other payments to residents", "26Q"],
+            ["Form 144", "Payments to non-residents", "27Q"],
+            ["Form 143", "Tax collected at source", "27EQ"],
+          ],
+        },
+      },
+      {
+        heading: "When to pay and file",
+        table: {
+          head: ["Period", "Return due", "Certificate due"],
+          rows: [
+            ["April to June", "31 July", "15 August"],
+            ["July to September", "31 October", "15 November"],
+            ["October to December", "31 January", "15 February"],
+            ["January to March", "31 May", "15 June"],
+          ],
+        },
+        text: [
+          "TDS is paid by the 7th of the next month. For March, it is paid by 30 April.",
+          "The certificate dates are for Form 131, which vendors receive, and Form 133 for TCS. Salary certificates are issued once a year.",
+        ],
+      },
+      {
+        heading: "What a mistake costs",
+        list: [
+          "Late return: ₹200 a day, up to the amount of TDS in the return.",
+          "TDS not deducted on time: interest at 1% a month.",
+          "TDS deducted but not paid on time: interest at 1.5% a month.",
+          "No valid PAN: TDS at a higher rate, often 20%.",
+          "TDS not deducted or paid: part of the expense can be disallowed in your income tax calculation.",
+        ],
+      },
+      {
+        heading: "How we work",
+        steps: [
+          { name: "Check", detail: "We review your payments each month and tell you where TDS applies and at what rate." },
+          { name: "Pay", detail: "We prepare the challan before the 7th. You approve and pay." },
+          { name: "File", detail: "We check PANs and challans and file the quarterly return." },
+          { name: "Issue", detail: "We download the certificates and send them to you to share." },
+          { name: "Correct", detail: "If the department raises a default, we find the error and file the correction." },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Do I need a TAN?", a: "Yes, if you deduct or collect tax. A few cases do not need one, such as an individual buying property or paying rent. Those are reported in Form 141 with your PAN." },
+      { q: "We had no TDS this quarter. Do we need to file?", a: "A return is generally not needed when no tax was deducted. We check your payments first to be sure nothing was missed." },
+      { q: "Can an old return be corrected?", a: "Yes, within a time limit. Periods up to March 2026 are corrected in the old forms. For the new forms, the limit is two years from the end of the tax year in which the return was due." },
+    ],
+    related: ["gst-return-filing", "roc-annual-filing", "tax-consultant-delhi"],
   },
   {
     slug: "company-registration",
@@ -263,7 +470,7 @@ export const servicePages: ServicePage[] = [
       { q: "Do I need to visit to get started?", a: "No. You can send documents on WhatsApp or email. Some steps, such as GST biometrics, need you to go to a government centre in person." },
       { q: "What should I send first?", a: "Your PAN, GSTIN if you have one, and a photo of any notice. That is enough for us to tell you the next step." },
     ],
-    related: ["gst-registration", "company-registration", "roc-annual-filing", "tax-consultant-noida", "tax-consultant-gurugram"],
+    related: ["gst-notice-reply", "gst-registration", "tds-return-filing", "company-registration", "tax-consultant-noida", "tax-consultant-gurugram"],
   },
   {
     slug: "tax-consultant-noida",
@@ -316,7 +523,7 @@ export const servicePages: ServicePage[] = [
       { q: "I have a Delhi company with a small Noida office. Do I need two GST registrations?", a: "If you supply goods or services from the Noida office, yes. Each state needs its own registration. Talk to us about how the office is used before you apply." },
       { q: "Can one team handle both my Delhi and Noida GST?", a: "Yes. We file for both GSTINs and match the transfers between them each month." },
     ],
-    related: ["gst-registration", "roc-annual-filing", "tax-consultant-delhi", "tax-consultant-gurugram"],
+    related: ["gst-notice-reply", "gst-return-filing", "gst-registration", "tax-consultant-delhi", "tax-consultant-gurugram"],
   },
   {
     slug: "tax-consultant-gurugram",
@@ -367,7 +574,7 @@ export const servicePages: ServicePage[] = [
       { q: "My company is registered in Delhi but works from Gurugram. Is that a problem?", a: "It is allowed, but the Gurugram office needs its own Haryana GST registration if you supply from there. Your ROC filings continue in Delhi, where the registered office is." },
       { q: "Can you work with our in-house accountant?", a: "Yes. Your accountant can keep the books while we review them and handle the filings." },
     ],
-    related: ["gst-registration", "roc-annual-filing", "tax-consultant-delhi", "tax-consultant-noida"],
+    related: ["tds-return-filing", "gst-notice-reply", "gst-registration", "tax-consultant-delhi", "tax-consultant-noida"],
   },
 ];
 

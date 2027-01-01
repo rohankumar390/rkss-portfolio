@@ -13,7 +13,7 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader title="Rule changes, explained">
-        <p>What changed in GST, income tax and company law, and what you need to do about it.</p>
+        <p>What changed in GST, income tax, payroll and company law, and what you need to do about it.</p>
       </PageHeader>
       <ArticleList
         articles={blogs.map(({ article, category }) => ({
